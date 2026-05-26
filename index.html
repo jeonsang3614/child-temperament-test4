@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>아이 기질 양육 진단 테스트</title>
+  <meta name="description" content="아이의 기질적 특성과 의도적 통제 능력을 분석하고 올바른 양육 방향을 모색하는 웹 테스트" />
+  <meta property="og:title" content="아이 기질 양육 진단 테스트" />
+  <meta property="og:description" content="주의 집중, 억제 조절, 보상 접근/기대, 감정 조절, 충동성, 두려움 등 아이의 기질 프로필을 확인해보세요." />
+  <style>
+    :root {
+      --purple: #7d5aa6;
+      --purple-dark: #563a75;
+      --purple-soft: #f3edf8;
+      --pink: #ff6f96;
+      --line: #e8dff0;
+      --text: #241d2e;
+      --muted: #74677f;
+      --bg: #faf7fd;
+      --card: #ffffff;
+      --shadow: 0 18px 48px rgba(78, 45, 105, 0.11);
+      --blue: #2c55ce;
+      --cyan: #6bd5df;
+      --green: #98e56b;
+      --yellow: #f5e752;
+      --orange: #e56b3d;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(125, 90, 166, 0.16), transparent 34rem),
+        linear-gradient(180deg, #fff 0%, var(--bg) 48%, #fff 100%);
+      line-height: 1.55;
+    }
+
+    button, input { font: inherit; }
+
+    .app {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 72px;
+    }
+
+    .site-header {
+      text-align: center;
+      padding: 0 0 32px;
+    }
+
+    .brand-title {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0;
+      color: var(--purple-dark);
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 950;
+      line-height: 1.15;
+      letter-spacing: -0.06em;
+    }
+
+    .brand-icon {
+      width: 56px;
+      height: 56px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #9c77c3, #6e4a95);
+      color: #fff;
+      font-size: 28px;
+      box-shadow: 0 10px 24px rgba(86, 58, 117, 0.22);
+    }
+
+    .site-subtitle {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: 650;
+      letter-spacing: -0.035em;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(232, 223, 240, 0.9);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-card {
+      padding: 34px;
+      margin-bottom: 24px;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: var(--purple-dark);
+      background: var(--purple-soft);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
+
+    .intro-card h2 {
+      margin: 16px 0 10px;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.13;
+      color: #2e2242;
+      letter-spacing: -0.06em;
+    }
+
+    .highlight { color: var(--pink); }
+
+    .intro-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+    }
+
+    .notice {
+      margin-top: 18px;
+      padding: 15px 17px;
+      border-radius: 18px;
+      background: #fff7df;
+      color: #644e22;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+    }
+
+    .input-panel {
+      padding: 24px;
+      background: #fff;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+    }
+
+    .child-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--purple-dark);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      outline: none;
+      background: #fff;
+    }
+
+    .field input:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 4px rgba(125, 90, 166, 0.14);
+    }
+
+    .consent-box {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 16px 0 0;
+      color: #4f465f;
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+    }
+
+    .consent-box input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--purple);
+      flex: 0 0 auto;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 18px;
+      background: var(--purple);
+      color: #fff;
+      font-weight: 950;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      box-shadow: 0 10px 22px rgba(125, 90, 166, 0.22);
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover { transform: translateY(-1px); background: #6d4f92; }
+    .btn.secondary { background: #fff; color: var(--purple-dark); border: 1px solid #d9cfe5; box-shadow: none; }
+    .btn.secondary:hover { background: #f7f1fb; }
+    .btn.wide { width: 100%; margin-top: 16px; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .test-card {
+      display: none;
+      padding: 28px;
+      margin-top: 22px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 9px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 850;
+    }
+
+    .progress-track {
+      height: 12px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e8dff3;
+      margin-bottom: 22px;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #7d5aa6, #ff7ca1);
+      transition: width 0.25s ease;
+    }
+
+    .category-title {
+      margin: 0 0 4px;
+      color: var(--purple-dark);
+      font-size: 24px;
+      font-weight: 950;
+      letter-spacing: -0.045em;
+    }
+
+    .category-help {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .question-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+    }
+
+    .question-text {
+      margin: 0 0 16px;
+      font-size: 20px;
+      font-weight: 950;
+      letter-spacing: -0.035em;
+    }
+
+    .scale {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .scale button {
+      min-height: 78px;
+      padding: 10px 6px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .scale button:hover {
+      transform: translateY(-1px);
+      border-color: var(--purple);
+      box-shadow: 0 8px 18px rgba(93,70,122,0.10);
+    }
+
+    .scale button.selected {
+      border-color: var(--purple);
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      box-shadow: 0 0 0 4px rgba(125, 90, 166, 0.12);
+    }
+
+    .scale .score {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 20px;
+      font-weight: 950;
+      color: var(--purple);
+    }
+
+    .scale .label {
+      display: block;
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: -0.04em;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .result-wrap { display: none; }
+
+    .report-hero {
+      position: relative;
+      margin: 8px 0 34px;
+      padding: 44px 28px 38px;
+      text-align: center;
+      overflow: hidden;
+      border-radius: 26px;
+      background: #fff;
+      border: 1px solid rgba(232, 223, 240, 0.9);
+      box-shadow: var(--shadow);
+    }
+
+    .report-hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 5px;
+      background: var(--purple);
+    }
+
+    .report-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      font-weight: 950;
+      letter-spacing: -0.03em;
+    }
+
+    .report-title {
+      margin: 24px 0 8px;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 950;
+      color: var(--purple-dark);
+      letter-spacing: -0.065em;
+      line-height: 1.12;
+    }
+
+    .report-title strong { color: var(--pink); }
+
+    .report-date {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      margin-bottom: 28px;
+    }
+
+    .chart-card {
+      padding: 30px 34px 32px;
+      border-radius: 26px;
+      background: #fff;
+      border: 1px solid rgba(232, 223, 240, 0.9);
+      box-shadow: var(--shadow);
+    }
+
+    .chart-title {
+      margin: 0;
+      color: var(--purple-dark);
+      font-size: 24px;
+      font-weight: 950;
+      letter-spacing: -0.045em;
+    }
+
+    .chart-desc {
+      margin: 6px 0 20px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+    }
+
+    canvas { width: 100%; max-width: 100%; }
+
+    .detail-section {
+      display: grid;
+      gap: 18px;
+    }
+
+    .trait-block {
+      padding: 28px 30px;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid rgba(232, 223, 240, 0.9);
+      box-shadow: 0 14px 36px rgba(78,45,105,0.08);
+    }
+
+    .trait-name {
+      margin: 0;
+      color: #27306a;
+      font-size: 24px;
+      font-weight: 950;
+      text-align: center;
+      letter-spacing: -0.045em;
+    }
+
+    .trait-desc {
+      margin: 5px auto 18px;
+      max-width: 680px;
+      color: #2b2b36;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .trait-scale-row {
+      display: grid;
+      grid-template-columns: 180px 1fr 180px;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .pole {
+      color: #263b9b;
+      font-size: 16px;
+      font-weight: 950;
+      text-align: center;
+    }
+
+    .pole.high { color: #da6041; }
+
+    .tags {
+      margin-top: 10px;
+      display: grid;
+      gap: 4px;
+      color: #27305f;
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: -0.035em;
+    }
+
+    .bar-box {
+      position: relative;
+      min-height: 84px;
+      padding-top: 20px;
+    }
+
+    .bar {
+      height: 20px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--cyan) 27%, var(--green) 47%, var(--yellow) 67%, var(--orange) 100%);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.34);
+    }
+
+    .marker {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 3px solid #ec8a54;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      color: #e06a39;
+      font-size: 24px;
+      font-weight: 950;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      transition: left 0.4s ease;
+    }
+
+    .marker::after {
+      content: "";
+      position: absolute;
+      right: -11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #d96a44;
+      z-index: -1;
+    }
+
+    .score-text {
+      position: absolute;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #e06a39;
+      font-size: 13px;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .interpretation {
+      margin: 18px auto 0;
+      max-width: 760px;
+      color: #574e64;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+    }
+
+    .result-footnote {
+      margin-top: 24px;
+      padding: 18px 22px;
+      border-radius: 20px;
+      background: #f5f2f8;
+      color: #3f4162;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .save-status {
+      margin-top: 12px;
+      color: var(--purple-dark);
+      font-size: 14px;
+      font-weight: 950;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .intro-grid, .chart-grid { grid-template-columns: 1fr; }
+      .trait-scale-row { grid-template-columns: 1fr; }
+      .bar-box { order: 1; }
+      .pole.low { order: 2; }
+      .pole.high { order: 3; }
+    }
+
+    @media (max-width: 720px) {
+      .app { width: min(100% - 20px, 1180px); padding-top: 18px; }
+      .brand-title { flex-direction: column; gap: 10px; }
+      .intro-card, .test-card, .chart-card, .trait-block { padding: 20px; border-radius: 22px; }
+      .child-info { grid-template-columns: 1fr; }
+      .scale { grid-template-columns: repeat(2, 1fr); }
+      .result-actions { display: grid; grid-template-columns: 1fr; }
+      .report-hero { padding: 32px 18px 30px; }
+      .tags { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .intro-card, .test-card, .result-actions, .site-header .site-subtitle { display: none !important; }
+      .app { width: 100%; padding: 0; }
+      .card, .report-hero, .chart-card, .trait-block { box-shadow: none; break-inside: avoid; }
+      .chart-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="site-header" id="topHeader">
+      <h1 class="brand-title"><span class="brand-icon">⚚</span>아이 기질 양육 진단 테스트</h1>
+      <p class="site-subtitle">아이의 기질적 특성과 의도적 통제 능력을 분석하고 올바른 양육 방향을 모색합니다</p>
+    </header>
+
+    <section class="card intro-card" id="startSection">
+      <div class="intro-grid">
+        <div>
+          <div class="eyebrow">🧩 기질양육 테스트</div>
+          <h2><span class="highlight">우리 아이</span>의 기질을<br>한눈에 확인해보세요</h2>
+          <p>
+            각 문항을 읽고 아이에게 가장 가까운 정도를 선택해주세요. 답변이 끝나면 의도적 통제를 포함한 기질 영역의 평균 점수와
+            종합 기질 프로필, 영역별 해석 결과가 자동으로 생성됩니다.
+          </p>
+          <div class="notice">
+            이 테스트는 보호자 이해를 돕기 위한 참고용 도구입니다. 의학적 진단이나 전문 평가를 대체하지 않습니다.
+            실제 연구·출판물에 사용할 경우 해당 도구의 공식 출판본과 사용 권한을 확인해야 합니다.
+          </div>
+        </div>
+
+        <div class="input-panel">
+          <div class="child-info">
+            <div class="field">
+              <label for="childName">아이 이름 또는 별명</label>
+              <input id="childName" type="text" placeholder="예: 은지" />
+            </div>
+            <div class="field">
+              <label for="childAge">아이 나이</label>
+              <input id="childAge" type="text" placeholder="예: 5세" />
+            </div>
+          </div>
+          <label class="consent-box">
+            <input id="saveConsent" type="checkbox" />
+            <span>테스트 결과가 운영자가 관리하는 구글 스프레드시트에 저장되는 것에 동의합니다. 아이 이름에는 실명보다 별명 입력을 권장합니다.</span>
+          </label>
+          <button class="btn wide" id="startBtn">진단 시작하기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card test-card" id="testPanel" aria-live="polite">
+      <div class="progress-top">
+        <span id="progressLabel">1 / 40</span>
+        <span id="categoryLabel">주의 집중</span>
+      </div>
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+      <h2 class="category-title" id="categoryTitle">주의 집중 기질 평가</h2>
+      <p class="category-help" id="categoryHelp">아이의 최근 모습을 떠올리며 가장 가까운 답을 골라주세요.</p>
+
+      <div class="question-card">
+        <p class="question-text" id="questionText"></p>
+        <div class="scale" id="scaleButtons"></div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn secondary" id="prevBtn">이전</button>
+        <button class="btn" id="nextBtn">다음</button>
+      </div>
+    </section>
+
+    <section class="result-wrap" id="resultSection">
+      <div class="report-hero">
+        <div class="report-badge">▣ 진단 결과 보고서</div>
+        <h2 class="report-title"><strong id="resultChildName">아이</strong>의 기질양육 다이어그램</h2>
+        <p class="report-date" id="resultDate">진단일: 2026. 05. 26</p>
+        <div class="result-actions">
+          <button class="btn secondary" id="copyLinkBtn">🔗 결과 공유 링크 복사</button>
+          <button class="btn secondary" id="printBtn">▣ PDF 보고서 다운로드</button>
+          <button class="btn secondary" id="restartBtn">↻ 다시 검사하기</button>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <article class="chart-card">
+          <h3 class="chart-title">🕷 종합 기질 프로필 (레이더 차트)</h3>
+          <p class="chart-desc">중심에서 멀어질수록 해당 기질적 특성이 강하게 발현됨을 의미합니다.</p>
+          <canvas id="radarChart" width="560" height="420"></canvas>
+        </article>
+        <article class="chart-card">
+          <h3 class="chart-title">▰ 영역별 평균 점수 (0-5점 만점)</h3>
+          <p class="chart-desc">각 기질 지표의 정확한 환산 평균값입니다.</p>
+          <canvas id="barChart" width="560" height="420"></canvas>
+        </article>
+      </div>
+
+      <div class="detail-section" id="resultBlocks"></div>
+
+      <div class="result-footnote">
+        <strong>점수 계산 안내:</strong> 각 기질 차원별 점수는 해당 문항 점수의 평균입니다. 의도적 통제는 주의 집중과 억제 조절 평균 점수를 더한 뒤 2로 나누어 산출합니다.
+        0~100 표시 점수는 평균 점수 0~5를 시각화하기 위해 환산한 값이며, 실제 백분위가 아닙니다.
+        실제 백분위 해석에는 연령·성별·규준 자료가 필요합니다.
+        <div id="saveStatus" class="save-status"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =============================================================
+    // [필수 입력]
+    // Google Apps Script 웹 앱 URL을 여기에 붙여넣으세요.
+    // 구글 스프레드시트 공유 링크가 아니라 Apps Script 배포 URL입니다.
+    // 예: const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycb.../exec";
+    // =============================================================
+    const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbymHSSyUhHlL2w-hXVrvEn0iU6hpeZclpFDLEmsvH8JTf9dlFYY5Oue9vUzcoRBFuYB/exec";
+
+    const SCALE_LABELS = [
+      "전혀 그렇지 않다",
+      "거의 그렇지 않다",
+      "조금 그런 편이다",
+      "꽤 그런 편이다",
+      "자주 그렇다",
+      "항상 그렇다"
+    ];
+
+    const TRAITS = [
+      {
+        id: "attention",
+        shortName: "주의 집중",
+        name: "주의 집중",
+        desc: "한 가지 활동에 주의를 유지하고 몰입하는 성향",
+        lowTags: ["#쉽게 산만해지는", "#짧게 집중하는"],
+        highTags: ["#몰입을 잘하는", "#한 가지에 오래 머무는"],
+        lowText: "주의가 쉽게 흔들리고 활동을 오래 이어가기 어려울 수 있습니다.",
+        highText: "흥미 있는 활동에 깊이 몰입하고 집중을 비교적 오래 유지하는 편입니다.",
+        questions: [
+          { text: "책을 읽거나 그림을 그리거나 색칠할 때 집중을 잘한다.", reverse: false },
+          { text: "무언가를 만들거나 조립할 때 그 활동에 깊이 빠져 오래 집중한다.", reverse: false },
+          { text: "이야기를 들을 때 쉽게 주의가 산만해진다.", reverse: true },
+          { text: "책을 읽거나 공부할 때 주변 소음을 무시하고 집중하는 데 어려움을 겪는다.", reverse: true }
+        ]
+      },
+      {
+        id: "inhibitory",
+        shortName: "억제 조절",
+        name: "억제 조절",
+        desc: "멈춤, 기다림, 지시 따르기처럼 행동을 조절하는 성향",
+        lowTags: ["#기다림이 어려운", "#멈춤이 서툰"],
+        highTags: ["#지시를 잘 따르는", "#신중하게 멈추는"],
+        lowText: "하고 싶은 행동을 멈추거나 기다리는 상황에서 어려움이 나타날 수 있습니다.",
+        highText: "지시를 따르고, 위험하거나 새로운 상황에서 행동을 조절하는 힘이 비교적 좋습니다.",
+        questions: [
+          { text: "지시를 잘 따른다.", reverse: false },
+          { text: "위험하다고 들은 장소에는 천천히 조심스럽게 다가간다.", reverse: false },
+          { text: "새로운 활동을 시작하기 전에 기다리라는 지시에 따를 수 있다.", reverse: false },
+          { text: "‘안 돼’라는 말을 들으면 하던 행동을 쉽게 멈출 수 있다.", reverse: false },
+          { text: "어떤 일을 하기로 결정하기 전에 멈추어 충분히 생각해보는 편이다.", reverse: false }
+        ]
+      },
+      {
+        id: "reward",
+        shortName: "보상 접근/기대",
+        name: "보상 접근/기대",
+        desc: "기대되는 일을 앞두고 흥분하거나 들뜨는 성향",
+        lowTags: ["#담담한", "#기대에도 차분한"],
+        highTags: ["#기대감이 큰", "#쉽게 들뜨는"],
+        lowText: "기대되는 일이 있어도 비교적 차분하고 감정 표현이 크지 않을 수 있습니다.",
+        highText: "즐거운 일을 앞두면 흥분과 기대감이 크게 올라오는 편입니다.",
+        questions: [
+          { text: "기대되는 일이 있을 때 너무 들떠서 좀처럼 가만히 앉아 있지 못한다.", reverse: false },
+          { text: "외출(예: 공원 산책, 파티)을 앞두고 잔뜩 들떠 있다.", reverse: false },
+          { text: "아이스크림이나 쿠키 같은 간식을 기다릴 때 차분히 기다리기 어려워한다.", reverse: false }
+        ]
+      },
+      {
+        id: "emotionRegulation",
+        shortName: "감정 조절",
+        name: "감정 조절",
+        desc: "감정이 격해진 뒤 다시 진정하고 회복하는 성향",
+        lowTags: ["#진정이 오래 걸리는", "#감정 회복이 느린"],
+        highTags: ["#금방 회복하는", "#스스로 진정하는"],
+        lowText: "화나 흥분이 가라앉는 데 시간이 오래 걸리고, 원래 활동으로 돌아오기 어려울 수 있습니다.",
+        highText: "감정이 올라와도 비교적 빨리 진정하고 다시 해야 할 일을 이어갈 수 있습니다.",
+        questions: [
+          { text: "무언가에 화가 나면 10분 이상 진정되지 않는 편이다.", reverse: true },
+          { text: "화가 나거나 흥분하면 쉽게 가라앉지 않는다.", reverse: true },
+          { text: "감정이 격해져도 금방 진정하고 원래 하던 일이나 해야 할 일을 이어서 할 수 있다.", reverse: false }
+        ]
+      },
+      {
+        id: "inflexibility",
+        shortName: "융통성 부족",
+        name: "융통성 부족",
+        desc: "변화보다 예측 가능성과 익숙한 방식을 선호하는 성향",
+        lowTags: ["#변화에 유연한", "#새로움에 열려 있는"],
+        highTags: ["#예측을 원하는", "#익숙한 방식을 고집하는"],
+        lowText: "상황 변화나 새로운 방식에 비교적 유연하게 반응하는 편입니다.",
+        highText: "예측되지 않는 변화나 새로운 방식에 불편함을 느끼고 익숙한 루틴을 선호할 수 있습니다.",
+        questions: [
+          { text: "모든 것이 늘 똑같이 유지되어야 한다고 느낀다.", reverse: false },
+          { text: "예측할 수 없는 상황을 싫어한다.", reverse: false },
+          { text: "늘 하던 방식대로만 하려고 한다.", reverse: false },
+          { text: "새로운 일 하기를 꺼린다.", reverse: false }
+        ]
+      },
+      {
+        id: "positiveAffect",
+        shortName: "긍정 정서",
+        name: "긍정 정서",
+        desc: "웃음, 명랑함, 즐거운 정서 표현이 나타나는 성향",
+        lowTags: ["#차분한", "#감정 표현이 적은"],
+        highTags: ["#명랑한", "#자주 웃는"],
+        lowText: "즐거움을 느끼더라도 겉으로 표현하는 빈도가 크지 않을 수 있습니다.",
+        highText: "웃음과 미소가 자주 나타나고 즐거운 정서 표현이 풍부한 편입니다.",
+        questions: [
+          { text: "혼자 놀다가 가끔 웃거나 미소 짓는다.", reverse: false },
+          { text: "또래 아이들과 놀 때 자주 웃는 모습을 보인다.", reverse: false },
+          { text: "놀이 활동이나 만들기 활동을 할 때 자주 웃는다.", reverse: false },
+          { text: "대체로 명랑한 편이다.", reverse: false }
+        ]
+      },
+      {
+        id: "sensationSeeking",
+        shortName: "자극 추구",
+        name: "자극 추구",
+        desc: "새롭고 짜릿한 활동을 좋아하고 시도해보려는 성향",
+        lowTags: ["#신중한", "#익숙함을 선호하는"],
+        highTags: ["#활동적인", "#모험을 추구하는"],
+        lowText: "낯설거나 강한 자극보다 익숙하고 안정적인 활동을 선호할 수 있습니다.",
+        highText: "새롭고 짜릿한 활동에 호기심을 보이며 적극적으로 시도하려는 편입니다.",
+        questions: [
+          { text: "높은 미끄럼틀을 타거나 그 밖의 짜릿한 활동을 좋아한다.", reverse: false },
+          { text: "쫓기거나 빙글빙글 도는 놀이를 즐긴다.", reverse: false },
+          { text: "스키나 자전거를 타고 가파른 언덕을 빠르게 내려가는 걸 좋아한다.", reverse: false }
+        ]
+      },
+      {
+        id: "impulsivity",
+        shortName: "충동성",
+        name: "충동성",
+        desc: "깊이 생각하기 전 빠르게 행동하거나 말이 먼저 나오는 성향",
+        lowTags: ["#생각 후 행동하는", "#조심스러운"],
+        highTags: ["#즉각 반응하는", "#먼저 움직이는"],
+        lowText: "행동하기 전 비교적 생각하고 멈추는 시간이 있는 편입니다.",
+        highText: "새로운 상황에 빠르게 뛰어들거나 말과 행동이 먼저 나오는 모습이 잦을 수 있습니다.",
+        questions: [
+          { text: "새로운 상황에 성급하게 뛰어드는 일이 잦다.", reverse: false },
+          { text: "어떤 활동이든 깊이 생각하지 않고 바로 시작하려 한다.", reverse: false },
+          { text: "생각할 틈도 없이 떠오른 말을 곧바로 내뱉는다.", reverse: false },
+          { text: "길을 건너거나 주차장에 있을 때처럼 조심해야 할 상황에서도 주의를 기울이지 않는다.", reverse: false },
+          { text: "갖고 싶은 장난감이나 놀잇감을 보면 참지 못하고 당장 가지려 든다.", reverse: false }
+        ]
+      },
+      {
+        id: "fear",
+        shortName: "두려움",
+        name: "두려움",
+        desc: "낯선 상황, 무서운 자극, 혼날 가능성 등을 걱정하는 성향",
+        lowTags: ["#대담한", "#걱정이 적은"],
+        highTags: ["#조심스러운", "#걱정이 많은"],
+        lowText: "낯선 상황이나 강한 자극에도 비교적 대담하게 반응하는 편입니다.",
+        highText: "처음 하는 일, 무서운 장면, 혼날 가능성 등에 민감하게 반응하고 걱정이 많을 수 있습니다.",
+        questions: [
+          { text: "어둠이나 큰 소리를 무서워한다.", reverse: false },
+          { text: "처음 하는 일이나 처음 가는 장소를 두려워한다.", reverse: false },
+          { text: "TV나 영화에 괴물이나 무서운 장면이 나오면 무서워한다.", reverse: false },
+          { text: "혼날까 봐 자주 걱정한다.", reverse: false },
+          { text: "활동이나 약속에 늦을까 봐 걱정한다.", reverse: false }
+        ]
+      },
+      {
+        id: "frustration",
+        shortName: "좌절",
+        name: "좌절",
+        desc: "원하는 것이 막히거나 멈춰야 할 때 짜증과 화가 올라오는 성향",
+        lowTags: ["#쉽게 넘기는", "#불만이 적은"],
+        highTags: ["#짜증이 빠른", "#욕구 좌절에 민감한"],
+        lowText: "원하는 것이 바로 되지 않아도 비교적 쉽게 넘어가거나 감정을 크게 드러내지 않는 편입니다.",
+        highText: "원하는 활동이 막히거나 멈춰야 할 때 짜증과 화가 강하게 나타날 수 있습니다.",
+        questions: [
+          { text: "원하는 것을 하지 못하거나 가지지 못하면 심하게 짜증을 낸다.", reverse: false },
+          { text: "가지고 놀고 싶은 물건을 찾지 못하면 화를 낸다.", reverse: false },
+          { text: "아직 놀고 싶은데 그만 놀라고 하면 화를 낸다.", reverse: false },
+          { text: "즐거운 활동을 멈춰야 할 때 짜증을 낸다.", reverse: false }
+        ]
+      }
+    ];
+
+    const RESULT_ORDER = [
+      "effortfulControl",
+      "attention",
+      "inhibitory",
+      "fear",
+      "frustration",
+      "sensationSeeking",
+      "impulsivity",
+      "inflexibility",
+      "positiveAffect",
+      "reward",
+      "emotionRegulation"
+    ];
+
+    const TRAIT_COLORS = ["#a68bc2", "#73cfc7", "#84c4ef", "#9ca9d7", "#ff85a4", "#ffb64a", "#ef9696", "#c985d4", "#ff78a1", "#b39ddb", "#6bd4df"];
+
+    const flatQuestions = TRAITS.flatMap(trait => trait.questions.map((question, index) => ({
+      traitId: trait.id,
+      traitName: trait.name,
+      traitDesc: trait.desc,
+      questionIndex: index,
+      ...question
+    })));
+
+    const state = {
+      current: 0,
+      answers: Array(flatQuestions.length).fill(null),
+      saved: false
+    };
+
+    const $ = selector => document.querySelector(selector);
+
+    const startSection = $("#startSection");
+    const testPanel = $("#testPanel");
+    const resultSection = $("#resultSection");
+    const progressLabel = $("#progressLabel");
+    const categoryLabel = $("#categoryLabel");
+    const progressBar = $("#progressBar");
+    const categoryTitle = $("#categoryTitle");
+    const categoryHelp = $("#categoryHelp");
+    const questionText = $("#questionText");
+    const scaleButtons = $("#scaleButtons");
+    const prevBtn = $("#prevBtn");
+    const nextBtn = $("#nextBtn");
+    const startBtn = $("#startBtn");
+    const restartBtn = $("#restartBtn");
+    const copyLinkBtn = $("#copyLinkBtn");
+    const printBtn = $("#printBtn");
+
+    startBtn.addEventListener("click", () => {
+      if (!$("#saveConsent").checked) {
+        alert("결과 저장 동의에 체크해야 테스트를 진행할 수 있습니다.");
+        return;
+      }
+      startSection.style.display = "none";
+      testPanel.style.display = "block";
+      renderQuestion();
+      window.scrollTo({ top: testPanel.offsetTop - 20, behavior: "smooth" });
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (state.current > 0) {
+        state.current -= 1;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (state.answers[state.current] === null) {
+        alert("현재 문항의 답변을 선택해주세요.");
+        return;
+      }
+      if (state.current < flatQuestions.length - 1) {
+        state.current += 1;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    restartBtn.addEventListener("click", () => {
+      state.current = 0;
+      state.answers = Array(flatQuestions.length).fill(null);
+      state.saved = false;
+      resultSection.style.display = "none";
+      startSection.style.display = "block";
+      testPanel.style.display = "none";
+      $("#saveStatus").textContent = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    copyLinkBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        alert("현재 테스트 링크를 복사했습니다.");
+      } catch (error) {
+        alert("브라우저 설정상 자동 복사가 제한되었습니다. 주소창의 URL을 직접 복사해주세요.");
+      }
+    });
+
+    printBtn.addEventListener("click", () => window.print());
+
+    function renderQuestion() {
+      const currentQuestion = flatQuestions[state.current];
+      const progress = ((state.current + 1) / flatQuestions.length) * 100;
+
+      progressLabel.textContent = `${state.current + 1} / ${flatQuestions.length}`;
+      categoryLabel.textContent = currentQuestion.traitName;
+      progressBar.style.width = `${progress}%`;
+      categoryTitle.textContent = `${currentQuestion.traitName} 기질 평가`;
+      categoryHelp.textContent = currentQuestion.traitDesc;
+      questionText.textContent = `${currentQuestion.questionIndex + 1}. ${currentQuestion.text}`;
+      prevBtn.disabled = state.current === 0;
+      nextBtn.textContent = state.current === flatQuestions.length - 1 ? "결과 보기" : "다음";
+
+      scaleButtons.innerHTML = "";
+      SCALE_LABELS.forEach((label, rawScore) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = state.answers[state.current] === rawScore ? "selected" : "";
+        button.innerHTML = `<span class="score">${rawScore}</span><span class="label">${label}</span>`;
+        button.addEventListener("click", () => {
+          state.answers[state.current] = rawScore;
+          renderQuestion();
+        });
+        scaleButtons.appendChild(button);
+      });
+    }
+
+    function getScoredAnswer(question, rawScore) {
+      return question.reverse ? 5 - rawScore : rawScore;
+    }
+
+    function average(numbers) {
+      return numbers.reduce((sum, value) => sum + value, 0) / numbers.length;
+    }
+
+    function calculateScores() {
+      const scores = {};
+      TRAITS.forEach(trait => {
+        const traitQuestionIndexes = flatQuestions
+          .map((question, index) => ({ question, index }))
+          .filter(item => item.question.traitId === trait.id);
+
+        const scored = traitQuestionIndexes.map(item => getScoredAnswer(item.question, state.answers[item.index]));
+        const avg = average(scored);
+
+        scores[trait.id] = {
+          ...trait,
+          rawItems: scored,
+          average: avg,
+          displayScore: Math.round((avg / 5) * 100),
+          level: getLevel(avg)
+        };
+      });
+
+      const effortfulAvg = (scores.attention.average + scores.inhibitory.average) / 2;
+      scores.effortfulControl = {
+        id: "effortfulControl",
+        shortName: "의도적 통제",
+        name: "의도적 통제",
+        desc: "주의 집중과 억제 조절을 함께 반영한 자기조절 성향",
+        lowTags: ["#주의와 멈춤이 흔들리는", "#조절 지원이 필요한"],
+        highTags: ["#자기조절이 좋은", "#주의와 멈춤이 안정적인"],
+        lowText: "주의를 유지하거나 행동을 멈추는 데 주변의 구조화된 도움이 필요할 수 있습니다.",
+        highText: "주의 집중과 행동 억제를 함께 사용해 스스로를 조절하는 힘이 비교적 좋습니다.",
+        rawItems: [scores.attention.average, scores.inhibitory.average],
+        average: effortfulAvg,
+        displayScore: Math.round((effortfulAvg / 5) * 100),
+        level: getLevel(effortfulAvg)
+      };
+
+      return scores;
+    }
+
+    function getLevel(avg) {
+      if (avg < 2) return "낮음";
+      if (avg < 3.5) return "보통";
+      return "높음";
+    }
+
+    function markerLetter(level) {
+      if (level === "낮음") return "L";
+      if (level === "보통") return "M";
+      return "H";
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function formatDate(date) {
+      return `${date.getFullYear()}. ${String(date.getMonth() + 1).padStart(2, "0")}. ${String(date.getDate()).padStart(2, "0")}`;
+    }
+
+    function showResult() {
+      const scores = calculateScores();
+      const childName = $("#childName").value.trim() || "아이";
+      const now = new Date();
+
+      testPanel.style.display = "none";
+      resultSection.style.display = "block";
+      $("#resultChildName").textContent = childName;
+      $("#resultDate").textContent = `진단일: ${formatDate(now)}`;
+      $("#resultBlocks").innerHTML = RESULT_ORDER.map(id => renderTraitBlock(scores[id])).join("");
+
+      drawRadarChart(scores);
+      drawBarChart(scores);
+      saveResultToSheet(scores);
+      window.scrollTo({ top: resultSection.offsetTop - 18, behavior: "smooth" });
+    }
+
+    function renderTraitBlock(trait) {
+      const percent = Math.max(0, Math.min(100, trait.displayScore));
+      const marker = markerLetter(trait.level);
+      const interpretation = trait.level === "높음"
+        ? trait.highText
+        : trait.level === "낮음"
+          ? trait.lowText
+          : "두 극단 사이의 중간 범위에 있어 상황과 맥락에 따라 양쪽 특성이 모두 나타날 수 있습니다.";
+      const lowTags = trait.lowTags.map(tag => `<span>${escapeHtml(tag)}</span>`).join("");
+      const highTags = trait.highTags.map(tag => `<span>${escapeHtml(tag)}</span>`).join("");
+
+      return `
+        <article class="trait-block">
+          <h3 class="trait-name">${escapeHtml(trait.name)}</h3>
+          <p class="trait-desc">${escapeHtml(trait.desc)}</p>
+          <div class="trait-scale-row">
+            <div class="pole low">
+              낮음
+              <div class="tags">${lowTags}</div>
+            </div>
+            <div class="bar-box" aria-label="${escapeHtml(trait.name)} 점수 ${trait.displayScore}점">
+              <div class="bar"></div>
+              <div class="marker" style="left:${percent}%">${marker}</div>
+              <div class="score-text" style="left:${percent}%">표시 점수 ${trait.displayScore} (${trait.level})</div>
+            </div>
+            <div class="pole high">
+              높음
+              <div class="tags">${highTags}</div>
+            </div>
+          </div>
+          <p class="interpretation">${escapeHtml(interpretation)}</p>
+        </article>
+      `;
+    }
+
+    function drawRadarChart(scores) {
+      const canvas = $("#radarChart");
+      const ctx = canvas.getContext("2d");
+      const width = canvas.width;
+      const height = canvas.height;
+      const centerX = width / 2;
+      const centerY = height / 2 + 10;
+      const radius = Math.min(width, height) * 0.32;
+      const labels = RESULT_ORDER.map(id => scores[id].shortName);
+      const values = RESULT_ORDER.map(id => scores[id].average);
+      const count = labels.length;
+
+      ctx.clearRect(0, 0, width, height);
+      ctx.font = "13px Pretendard, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (let level = 1; level <= 5; level++) {
+        ctx.beginPath();
+        for (let i = 0; i < count; i++) {
+          const angle = -Math.PI / 2 + (Math.PI * 2 * i) / count;
+          const r = radius * level / 5;
+          const x = centerX + Math.cos(angle) * r;
+          const y = centerY + Math.sin(angle) * r;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = "#eee7f3";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.fillStyle = "#8a7d96";
+        ctx.fillText(String(level), centerX, centerY - radius * level / 5);
+      }
+
+      for (let i = 0; i < count; i++) {
+        const angle = -Math.PI / 2 + (Math.PI * 2 * i) / count;
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.lineTo(centerX + Math.cos(angle) * radius, centerY + Math.sin(angle) * radius);
+        ctx.strokeStyle = "#eee7f3";
+        ctx.stroke();
+
+        const labelX = centerX + Math.cos(angle) * (radius + 50);
+        const labelY = centerY + Math.sin(angle) * (radius + 50);
+        ctx.fillStyle = "#2c2436";
+        ctx.font = "bold 13px Pretendard, sans-serif";
+        ctx.fillText(labels[i], labelX, labelY);
+      }
+
+      ctx.beginPath();
+      values.forEach((value, i) => {
+        const angle = -Math.PI / 2 + (Math.PI * 2 * i) / count;
+        const r = radius * value / 5;
+        const x = centerX + Math.cos(angle) * r;
+        const y = centerY + Math.sin(angle) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = "rgba(125, 90, 166, 0.24)";
+      ctx.strokeStyle = "#8d6dad";
+      ctx.lineWidth = 4;
+      ctx.fill();
+      ctx.stroke();
+
+      values.forEach((value, i) => {
+        const angle = -Math.PI / 2 + (Math.PI * 2 * i) / count;
+        const r = radius * value / 5;
+        const x = centerX + Math.cos(angle) * r;
+        const y = centerY + Math.sin(angle) * r;
+        ctx.beginPath();
+        ctx.arc(x, y, 5, 0, Math.PI * 2);
+        ctx.fillStyle = "#ff7ca1";
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#fff";
+        ctx.stroke();
+      });
+    }
+
+    function drawBarChart(scores) {
+      const canvas = $("#barChart");
+      const ctx = canvas.getContext("2d");
+      const width = canvas.width;
+      const height = canvas.height;
+      const labels = RESULT_ORDER.map(id => scores[id].shortName);
+      const values = RESULT_ORDER.map(id => scores[id].average);
+      const padding = { top: 22, right: 18, bottom: 86, left: 44 };
+      const chartW = width - padding.left - padding.right;
+      const chartH = height - padding.top - padding.bottom;
+      const barGap = 10;
+      const barW = (chartW - barGap * (values.length - 1)) / values.length;
+
+      ctx.clearRect(0, 0, width, height);
+      ctx.font = "13px Pretendard, sans-serif";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+
+      for (let y = 0; y <= 5; y++) {
+        const py = padding.top + chartH - (chartH * y / 5);
+        ctx.strokeStyle = "#eee7f3";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padding.left, py);
+        ctx.lineTo(width - padding.right, py);
+        ctx.stroke();
+        ctx.fillStyle = "#8a7d96";
+        ctx.fillText(String(y), padding.left - 10, py);
+      }
+
+      values.forEach((value, i) => {
+        const x = padding.left + i * (barW + barGap);
+        const barH = chartH * value / 5;
+        const y = padding.top + chartH - barH;
+        ctx.fillStyle = TRAIT_COLORS[i % TRAIT_COLORS.length];
+        roundRect(ctx, x, y, barW, barH, 6);
+        ctx.fill();
+        ctx.strokeStyle = shadeColor(TRAIT_COLORS[i % TRAIT_COLORS.length], -18);
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(x + barW / 2, height - padding.bottom + 48);
+        ctx.rotate(-Math.PI / 5.8);
+        ctx.fillStyle = "#2c2436";
+        ctx.font = "bold 12px Pretendard, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(labels[i], 0, 0);
+        ctx.restore();
+      });
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + w - radius, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+      ctx.lineTo(x + w, y + h);
+      ctx.lineTo(x, y + h);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function shadeColor(color, percent) {
+      const f = parseInt(color.slice(1), 16);
+      const t = percent < 0 ? 0 : 255;
+      const p = Math.abs(percent) / 100;
+      const R = f >> 16;
+      const G = f >> 8 & 0x00FF;
+      const B = f & 0x0000FF;
+      return "#" + (0x1000000 + (Math.round((t - R) * p) + R) * 0x10000 + (Math.round((t - G) * p) + G) * 0x100 + (Math.round((t - B) * p) + B)).toString(16).slice(1);
+    }
+
+    function buildSubmissionPayload(scores) {
+      const scoreSummary = {};
+      RESULT_ORDER.forEach(id => {
+        const trait = scores[id];
+        scoreSummary[id] = {
+          name: trait.name,
+          average: Number(trait.average.toFixed(2)),
+          displayScore: trait.displayScore,
+          level: trait.level
+        };
+      });
+
+      const answerSummary = flatQuestions.map((question, index) => ({
+        no: index + 1,
+        traitId: question.traitId,
+        traitName: question.traitName,
+        question: question.text,
+        selectedScore: state.answers[index],
+        scoredValue: getScoredAnswer(question, state.answers[index]),
+        reverse: question.reverse
+      }));
+
+      return {
+        answeredAt: new Date().toISOString(),
+        childName: $("#childName").value.trim() || "아이",
+        childAge: $("#childAge").value.trim(),
+        parentMemo: $("#parentMemo").value.trim(),
+        pageUrl: location.href,
+        userAgent: navigator.userAgent,
+        scores: scoreSummary,
+        answers: answerSummary
+      };
+    }
+
+    async function saveResultToSheet(scores) {
+      const saveStatus = $("#saveStatus");
+      if (state.saved) return;
+
+      if (!GOOGLE_SHEET_WEB_APP_URL) {
+        saveStatus.textContent = "저장 URL이 비어 있어 결과는 화면에만 표시되었습니다. GOOGLE_SHEET_WEB_APP_URL에 Apps Script 웹 앱 URL을 넣으면 자동 저장됩니다.";
+        return;
+      }
+
+      saveStatus.textContent = "결과를 저장하는 중입니다...";
+      try {
+        await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(buildSubmissionPayload(scores))
+        });
+        state.saved = true;
+        saveStatus.textContent = "결과가 구글 스프레드시트에 저장되었습니다.";
+      } catch (error) {
+        console.error(error);
+        saveStatus.textContent = "결과 저장에 실패했습니다. 네트워크 상태와 Apps Script 웹 앱 URL을 확인해주세요.";
+      }
+    }
+  </script>
+</body>
+</html>
